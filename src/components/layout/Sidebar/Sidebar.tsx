@@ -10,7 +10,7 @@ export const Sidebar = () => {
 
   return (
     <aside className="sidebar">
-      <nav className="sidebar-nav">
+      <nav className="sidebar-nav pt-6">
         <ul className="nav-list">
           {navItems.map((item) => {
             const isActive = location.pathname === item.path;
@@ -21,7 +21,7 @@ export const Sidebar = () => {
                   "bg-secondary": isActive,
                 })}
               >
-                <div className="w-full h-6 rounded-br-full bg-white" />
+                <div className="w-full h-6 rounded-br-[5000px] bg-white" />
                 <div className="">
                   <Link
                     to={item.path}
