@@ -1,8 +1,10 @@
+import { IconProps } from "@/types/components";
+
 export interface NavItem {
   id: string;
   label: string;
   path: string;
-  icon: string;
+  icon: IconProps["iconName"];
 }
 
 export const navItems: NavItem[] = [
@@ -10,36 +12,42 @@ export const navItems: NavItem[] = [
     id: "dashboard",
     label: "Dashboard",
     path: "/",
-    icon: "📊",
+    icon: "dashboard",
   },
   {
-    id: "products",
-    label: "Products",
-    path: "/products",
-    icon: "📦",
+    id: "Client-Management",
+    label: "Client Management",
+    path: "/client-management",
+    icon: "users",
   },
   {
-    id: "orders",
-    label: "Orders",
-    path: "/orders",
-    icon: "🛒",
+    id: "revenue-analysis",
+    label: "Revenue Analysis",
+    path: "/revenue-analysis",
+    icon: "bar-chart",
   },
   {
-    id: "customers",
-    label: "Customers",
-    path: "/customers",
-    icon: "👥",
+    id: "client-activity",
+    label: "Client Activity",
+    path: "/client-activity",
+    icon: "activity",
   },
   {
-    id: "analytics",
-    label: "Analytics",
-    path: "/analytics",
-    icon: "📈",
+    id: "details",
+    label: "Details",
+    path: "/details",
+    icon: "file-text",
   },
   {
-    id: "settings",
-    label: "Settings",
-    path: "/settings",
-    icon: "⚙️",
+    id: "guidelines",
+    label: "Do's & Don'ts",
+    path: "/guidelines",
+    icon: "alert-circle",
+  },
+  {
+    id: "format",
+    label: "Change Format",
+    path: "/format",
+    icon: "settings",
   },
 ];

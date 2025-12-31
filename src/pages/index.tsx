@@ -2,7 +2,7 @@ import React from "react";
 
 const Homepage: React.FC = () => {
   return (
-    <main className="container mx-auto py-8">
+    <main className="">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div>
           <div className="bg-white rounded-lg shadow p-6">
