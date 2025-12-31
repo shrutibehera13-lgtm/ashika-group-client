@@ -1,19 +1,24 @@
 import { FC } from "react";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "@/store";
-import { setUser } from "@/store/slices/authSlice";
-import Profile from "@/components/Profile";
 import "./App.scss";
-import { Header } from "./components/shared";
 import { BrowserRouter } from "react-router-dom";
 import Routes from "./routes";
+import Layout from "./components/layout";
+import { Header } from "./components/shared";
+import { Sidebar } from "./components/layout/Sidebar/Sidebar";
 
 const App: FC = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <BrowserRouter>
         <Header />
-        <Routes />
+        <div className="flex">
+          <Sidebar />
+          <main className="ml-[250px] pt-[60px] flex-1">
+            <Layout>
+              <Routes />
+            </Layout>
+          </main>
+        </div>
       </BrowserRouter>
     </div>
   );
