@@ -9,3 +9,8 @@ export type IconProps = {
     | "alert-circle";
   iconColor?: string;
 };
+
+export interface ReactTableProps<T> {
+  columns: Array<TableColumn<T>>;
+  data: Array<T>;
+}
