@@ -1,40 +1,15 @@
 import React, { useMemo, useState, useEffect } from "react";
 import { TableColumn, TableStyles } from "react-data-table-component";
 import { ReactTable } from "@/components/shared";
-
 import { FiSearch, FiMail } from "react-icons/fi";
 import { AiOutlineDownload } from "react-icons/ai";
 import { LuCalendarDays } from "react-icons/lu";
 import { ChevronDown } from "lucide-react";
-
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState, AppDispatch } from "@/store";
-
 import { fetchMutualFunds } from "@/store/slices/mutualFund.slice";
 import { fetchBrokingData } from "@/store/slices/broking.slice";
-
-type MutualFundRow = {
-  id: string;
-  date: string;
-  document: string;
-  particular: string;
-  debit: number;
-  credit: number;
-  balance: number;
-};
-
-type BrokingRow = {
-  id: string;
-  code: string;
-  clientName: string;
-  clientId: string;
-  normal: number;
-  delivery: number;
-  future: number;
-  options: number;
-  incentive: number;
-  payable: number;
-};
+import { BrokingRow, MutualFundRow } from "@/types/components";
 
 const tableStyles: TableStyles = {
   headCells: {
@@ -257,10 +232,10 @@ export default function RevenueAnalysisPage() {
         </div>
 
         {/* Filter Bar */}
-        <div className="rounded-2xl bg-[#EAF5FF] ring-1 ring-slate-200 px-3 py-3">
+        <div className="rounded-xl bg-[#EAF5FF] px-3 py-3">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-1 items-center gap-2">
-              <div className="flex h-10 flex-1 items-center gap-2 rounded-xl bg-white px-3 ring-1 ring-slate-200">
+              <div className="flex h-10 flex-1 items-center gap-2 rounded-xl bg-white px-3">
                 <FiSearch className="h-4 w-4 text-slate-400" />
                 <input
                   value={search}

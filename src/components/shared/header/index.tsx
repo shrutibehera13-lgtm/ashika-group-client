@@ -10,6 +10,7 @@ export type HeaderProps = {
   avatarUrl?: string;
   onSearch?: (value: string) => void;
   className?: string;
+  logoUrl?: string; // <-- add this (to match screenshot logo)
 };
 
 export const Header: React.FC<HeaderProps> = ({
@@ -20,34 +21,33 @@ export const Header: React.FC<HeaderProps> = ({
   avatarUrl,
   onSearch,
   className,
+  logoUrl,
 }) => {
   return (
-    <header
-      className={clsx(
-        "w-full bg-white",
-        "px-4 md:px-6 py-3",
-
-        className
-      )}
-    >
-      <div className="flex items-center justify-between gap-4">
-        {/* Brand */}
+    <header className={clsx("w-full bg-white", "px-4 md:px-6 py-6", className)}>
+      <div className="flex items-center gap-[4.5rem]">
         <div className="flex items-center gap-3 min-w-[180px]">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 font-bold">
-            {brandTitle.slice(0, 1).toUpperCase()}
-          </div>
-          <div className="leading-tight">
-            <div className="text-xl font800 font-extrabold text-blue-800">
-              {brandTitle}
+          {logoUrl ? (
+            <img
+              src={logoUrl}
+              alt={brandTitle}
+              className="h-10 w-auto object-contain"
+            />
+          ) : (
+            <div className="leading-tight">
+              <div className="text-[34px] font-extrabold text-[#0C4AA6] tracking-tight leading-none">
+                {brandTitle}
+              </div>
+              <div className="text-[10px] text-slate-500 -mt-1">
+                {brandSubtitle}
+              </div>
             </div>
-            <div className="text-xs text-slate-500">{brandSubtitle}</div>
-          </div>
+          )}
         </div>
 
-        {/* Search */}
-        <div className="flex-1 max-w-2xl">
-          <div className="relative">
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+        <div className="flex-1">
+          <div className="relative max-w-[420px]">
+            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
               <SearchIcon className="h-5 w-5" />
             </span>
             <input
@@ -55,23 +55,23 @@ export const Header: React.FC<HeaderProps> = ({
               placeholder="Search something..."
               onChange={(e) => onSearch?.(e.target.value)}
               className={clsx(
-                "w-full rounded-2xl bg-white",
-                "pl-10 pr-4 py-3",
+                "w-full rounded-xl bg-white",
+                "pl-12 pr-4 h-11",
                 "ring-1 ring-slate-200",
+                "text-sm text-slate-700",
                 "outline-none focus:ring-2 focus:ring-blue-200"
               )}
             />
           </div>
         </div>
 
-        {/* Right side */}
-        <div className="flex items-center gap-3 min-w-[240px] justify-end">
+        <div className="flex items-center gap-4 justify-end">
           <button
             type="button"
             className={clsx(
               "relative h-10 w-10 rounded-full",
-              "bg-slate-100 ring-1 ring-slate-200",
-              "grid place-items-center hover:bg-slate-200 transition"
+              "bg-[#F4F8FF] ring-1 ring-slate-200",
+              "grid place-items-center hover:bg-[#EAF2FF] transition"
             )}
             aria-label="Notifications"
             title="Notifications"
@@ -89,7 +89,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="h-full w-full grid place-items-center text-slate-600 font-semibold">
+                <div className="h-full w-full grid place-items-center text-slate-700 font-semibold text-sm">
                   {userName
                     .split(" ")
                     .slice(0, 2)
