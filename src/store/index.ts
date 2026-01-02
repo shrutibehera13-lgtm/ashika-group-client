@@ -1,9 +1,15 @@
 import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "./slices/authSlice";
+import revenueReducer from "./slices/revenueSlice";
+import mutualFundReducer from "./slices/mutualFund.slice";
+import brokingReducer from "./slices/broking.slice";
 
 const store = configureStore({
   reducer: {
     auth: authReducer,
+    revenue: revenueReducer,
+    mutualFund: mutualFundReducer,
+    broking: brokingReducer,
   },
 });
 

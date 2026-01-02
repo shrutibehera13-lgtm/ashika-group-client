@@ -6,7 +6,7 @@ import Layout from "./components/layout";
 
 const App: FC = () => {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
       <BrowserRouter>
         <div className="flex">
           <main className=" flex-1">

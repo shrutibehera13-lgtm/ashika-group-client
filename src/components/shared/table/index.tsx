@@ -1,6 +1,27 @@
-import { ReactTableProps } from "@/types/components";
-import DataTable from "react-data-table-component";
+import DataTable, { TableStyles } from "react-data-table-component";
 
-export const ReactTable = <T,>({ columns, data }: ReactTableProps<T>) => {
-  return <DataTable columns={columns} data={data} />;
+type Props<T> = {
+  columns: any;
+  data: T[];
+  loading?: boolean;
+  customStyles?: TableStyles;
 };
+
+export function ReactTable<T>({
+  columns,
+  data,
+  loading = false,
+  customStyles,
+}: Props<T>) {
+  return (
+    <DataTable
+      columns={columns}
+      data={data}
+      pagination
+      highlightOnHover
+      progressPending={loading}
+      striped
+      customStyles={customStyles}
+    />
+  );
+}

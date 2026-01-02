@@ -9,8 +9,8 @@ export const Sidebar = () => {
   const location = useLocation();
 
   return (
-    <aside className="sidebar">
-      <nav className="sidebar-nav pt-6">
+    <aside className="sidebar bg-white">
+      <nav className="sidebar-nav pt-6 ml-10">
         <ul className="nav-list">
           {navItems.map((item) => {
             const isActive = location.pathname === item.path;
@@ -18,7 +18,7 @@ export const Sidebar = () => {
               <li
                 key={item.id}
                 className={clsx("w-56  h-24 flex flex-col justify-between", {
-                  "bg-secondary": isActive,
+                  "bg-secondary ": isActive,
                 })}
               >
                 <div className="w-full h-6 rounded-br-[5000px] bg-white" />

@@ -1,3 +1,4 @@
+import Dashboard from "@/components/pages/dashboard";
 import { ReactTable } from "@/components/shared";
 import React from "react";
 import { TableColumn } from "react-data-table-component";
@@ -57,7 +58,8 @@ const Homepage: React.FC = () => {
   ];
   return (
     <>
-      <ReactTable columns={columns} data={data} />
+      {/* <ReactTable columns={columns} data={data} /> */}
+      <Dashboard />
     </>
   );
 };

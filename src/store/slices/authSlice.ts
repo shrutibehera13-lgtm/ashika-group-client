@@ -1,8 +1,9 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import apiClient from "@/api/client";
+import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 
 interface User {
   id: string;
-  name: string;
+  firstName?: string;
   email: string;
 }
 
@@ -18,25 +19,74 @@ const initialState: AuthState = {
   error: null,
 };
 
+export const loginUser = createAsyncThunk<
+  User,
+  { email: string; password: string },
+  { rejectValue: string }
+>("auth/login", async (credentials, { rejectWithValue }) => {
+  try {
+    const response = await apiClient.post("/users/login", credentials);
+    return response.data.data;
+  } catch (error: any) {
+    return rejectWithValue(error.response?.data?.message || "Login failed");
+  }
+});
+
+export const resetPassword = createAsyncThunk<
+  void,
+  { email: string; newPassword: string },
+  { rejectValue: string }
+>("auth/resetPassword", async (payload, { rejectWithValue }) => {
+  try {
+    await apiClient.post("/users/reset-password", payload);
+  } catch (error: any) {
+    return rejectWithValue(
+      error.response?.data?.message || "Reset password failed"
+    );
+  }
+});
+
 const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    setUser: (state, action: PayloadAction<User>) => {
-      state.user = action.payload;
+    logout: (state) => {
+      state.user = null;
       state.error = null;
     },
-    clearUser: (state) => {
-      state.user = null;
+    clearError: (state) => {
+      state.error = null;
     },
-    setLoading: (state, action: PayloadAction<boolean>) => {
-      state.isLoading = action.payload;
-    },
-    setError: (state, action: PayloadAction<string>) => {
-      state.error = action.payload;
-    },
+  },
+  extraReducers: (builder) => {
+    builder
+
+      .addCase(loginUser.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(loginUser.fulfilled, (state, action: PayloadAction<User>) => {
+        state.isLoading = false;
+        state.user = action.payload;
+      })
+      .addCase(loginUser.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload || "Login failed";
+      })
+
+      .addCase(resetPassword.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(resetPassword.fulfilled, (state) => {
+        state.isLoading = false;
+      })
+      .addCase(resetPassword.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload || "Reset password failed";
+      });
   },
 });
 
-export const { setUser, clearUser, setLoading, setError } = authSlice.actions;
+export const { logout, clearError } = authSlice.actions;
 export default authSlice.reducer;
