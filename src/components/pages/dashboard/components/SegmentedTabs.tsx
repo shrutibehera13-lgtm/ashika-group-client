@@ -1,5 +1,3 @@
-import React from "react";
-
 type Tab = { id: string; label: string };
 
 type SegmentedTabsProps = {

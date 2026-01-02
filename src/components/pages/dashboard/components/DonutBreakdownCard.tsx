@@ -41,10 +41,10 @@ export default function DonutBreakdownCard({ mode, onChangeMode }: Props) {
             </Pie>
             <Tooltip
               contentStyle={{ borderRadius: 12, borderColor: "#E2E8F0" }}
-              formatter={(v: number, _n, p: any) => [
-                `${v}%`,
-                p?.payload?.name ?? "",
-              ]}
+              // formatter={(v: number, _n, p: any) => [
+              //   `${v}%`,
+              //   p?.payload?.name ?? "",
+              // ]}
             />
           </PieChart>
         </ResponsiveContainer>

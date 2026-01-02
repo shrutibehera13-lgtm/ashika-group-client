@@ -11,7 +11,7 @@ const Profile: FC = () => {
         <div className="bg-white rounded-lg shadow p-6">
           <h2 className="text-xl font-semibold mb-4">Profile</h2>
           <p className="text-gray-700 mb-2">
-            <strong>Name:</strong> {user.name}
+            {/* <strong>Name:</strong> {user.name} */}
           </p>
           <p className="text-gray-700">
             <strong>Email:</strong> {user.email}

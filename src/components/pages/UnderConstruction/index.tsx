@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function UnderConstruction({
   title = "This page is under process",
   subtitle = "We’re working on it. Please check back later.",
