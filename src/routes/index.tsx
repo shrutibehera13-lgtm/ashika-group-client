@@ -1,33 +1,55 @@
 import { RouteObject, useRoutes } from "react-router-dom";
-import { FC } from "react";
-import Homepage from "@/pages";
+import DashboardLayout from "@/components/layout/DashboardLayout";
+
 import LoginPage from "@/components/pages/auth/Login";
 import ResetPasswordPage from "@/components/pages/auth/ResetPassword";
-import ClientActivityPage from "@/components/pages/client-activity";
+import Homepage from "@/pages";
+import ClientManagementPage from "@/components/pages/client-management";
 import RevenueAnalysisPage from "@/components/pages/revenue-analysis";
+import ClientActivityPage from "@/components/pages/client-activity";
 import DetailsPage from "@/components/pages/details";
 import GuidelinesPage from "@/components/pages/guidelines";
 import FormatPage from "@/components/pages/format";
-import ClientManagementPage from "@/components/pages/client-management";
+import PublicRoute from "@/components/layout";
+import ProtectedRoute from "@/components/layout/ProtectedRoute";
 
-const Routes: FC = () => {
+const Routes = () => {
   const routes: RouteObject[] = [
     {
-      path: "/",
-      element: <Homepage />,
+      path: "/login",
+      element: (
+        <PublicRoute>
+          <LoginPage />
+        </PublicRoute>
+      ),
     },
-    { path: "/login", element: <LoginPage /> },
-    { path: "/reset-password", element: <ResetPasswordPage /> },
     {
-      path: "*",
-      element: <div>404 - Page Not Found</div>,
+      path: "/reset-password",
+      element: (
+        <PublicRoute>
+          <ResetPasswordPage />
+        </PublicRoute>
+      ),
     },
-    { path: "/client-management", element: <ClientManagementPage /> },
-    { path: "/revenue-analysis", element: <RevenueAnalysisPage /> },
-    { path: "/client-activity", element: <ClientActivityPage /> },
-    { path: "/details", element: <DetailsPage /> },
-    { path: "/guidelines", element: <GuidelinesPage /> },
-    { path: "/format", element: <FormatPage /> },
+
+    {
+      element: (
+        <ProtectedRoute>
+          <DashboardLayout />
+        </ProtectedRoute>
+      ),
+      children: [
+        { path: "/", element: <Homepage /> },
+        { path: "/client-management", element: <ClientManagementPage /> },
+        { path: "/revenue-analysis", element: <RevenueAnalysisPage /> },
+        { path: "/client-activity", element: <ClientActivityPage /> },
+        { path: "/details", element: <DetailsPage /> },
+        { path: "/guidelines", element: <GuidelinesPage /> },
+        { path: "/format", element: <FormatPage /> },
+      ],
+    },
+
+    { path: "*", element: <div>404 - Page Not Found</div> },
   ];
 
   return useRoutes(routes);

@@ -2,15 +2,15 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "@/store";
-
-import { loginUser, clearError } from "@/store/slices/authSlice";
-
+import { loginUser, clearError, getMe } from "@/store/slices/authSlice";
 import AuthShell from "./AuthShell";
 import AuthCard from "./AuthCard";
 import leftIllustration from "../../../../src/assests/8174450_3857424 1.svg";
 import loginHero from "../../../../src/assests/C_E_Learning [Converted]-01 1.svg";
 import TextField from "@/components/shared/ui/TextField";
 import Button from "@/components/shared/ui/Button";
+
+import { Eye, EyeOff } from "lucide-react";
 
 export default function LoginPage() {
   const dispatch = useDispatch<AppDispatch>();
@@ -22,27 +22,67 @@ export default function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
-  // 🔁 Redirect after login
+  const [errors, setErrors] = useState<{
+    email?: string;
+    password?: string;
+  }>({});
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token && !user) {
+      dispatch(getMe());
+    }
+  }, [user, dispatch]);
+
   useEffect(() => {
     if (user) {
-      navigate("/dashboard");
+      navigate("/");
     }
   }, [user, navigate]);
 
+  const validate = () => {
+    const newErrors: typeof errors = {};
+
+    if (!email.trim()) {
+      newErrors.email = "Email is required";
+    } else if (!/^\S+@\S+\.\S+$/.test(email)) {
+      newErrors.email = "Enter a valid email";
+    }
+
+    if (!password) {
+      newErrors.password = "Password is required";
+    } else if (password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    dispatch(loginUser({ email, password }));
+    if (!validate()) return;
+
+    dispatch(loginUser({ email, password }))
+      .unwrap()
+      .then(() => {
+        dispatch(getMe());
+      })
+      .catch((err) => {
+        console.error("Login failed:", err);
+      });
   }
 
-  // Clear error when typing
   function handleEmailChange(e: React.ChangeEvent<HTMLInputElement>) {
     setEmail(e.target.value);
+    setErrors((prev) => ({ ...prev, email: undefined }));
     if (error) dispatch(clearError());
   }
 
   function handlePasswordChange(e: React.ChangeEvent<HTMLInputElement>) {
     setPassword(e.target.value);
+    setErrors((prev) => ({ ...prev, password: undefined }));
     if (error) dispatch(clearError());
   }
 
@@ -58,18 +98,34 @@ export default function LoginPage() {
             onChange={handleEmailChange}
             autoComplete="username"
           />
+          {errors.email && (
+            <p className="text-xs text-red-500">{errors.email}</p>
+          )}
 
-          <TextField
-            label="Password*"
-            name="password"
-            type="password"
-            placeholder="Enter Your Password"
-            value={password}
-            onChange={handlePasswordChange}
-            autoComplete="current-password"
-          />
+          <div className="relative">
+            <TextField
+              label="Password*"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter Your Password"
+              value={password}
+              onChange={handlePasswordChange}
+              autoComplete="current-password"
+            />
 
-          {/* ❌ Error Message */}
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute right-3 top-[38px] text-gray-500"
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+
+          {errors.password && (
+            <p className="text-xs text-red-500">{errors.password}</p>
+          )}
+
           {error && <p className="text-xs text-red-500 text-center">{error}</p>}
 
           <div className="flex items-center justify-between pt-1">

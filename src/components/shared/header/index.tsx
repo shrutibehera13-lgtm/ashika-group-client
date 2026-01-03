@@ -1,28 +1,31 @@
 // src/components/shared/header/index.tsx
 import React from "react";
 import clsx from "clsx";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/store";
 
 export type HeaderProps = {
   brandTitle?: string;
   brandSubtitle?: string;
-  userName?: string;
-  userEmail?: string;
   avatarUrl?: string;
   onSearch?: (value: string) => void;
   className?: string;
-  logoUrl?: string; // <-- add this (to match screenshot logo)
+  logoUrl?: string;
 };
 
 export const Header: React.FC<HeaderProps> = ({
-  brandTitle = "sahi",
+  brandTitle = "Ashika Group",
   brandSubtitle = "one stop solution",
-  userName = "Chirag Singh",
-  userEmail = "chiragsingh@ashika.com",
   avatarUrl,
   onSearch,
   className,
   logoUrl,
 }) => {
+  const { user } = useSelector((state: RootState) => state.auth);
+
+  const displayName = user ? `${user.firstName}` : "Guest";
+  const displayEmail = user ? user.email : "";
+
   return (
     <header className={clsx("w-full bg-white", "px-4 md:px-6 py-6", className)}>
       <div className="flex items-center gap-[4.5rem]">
@@ -45,6 +48,7 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </div>
 
+        {/* Search */}
         <div className="flex-1">
           <div className="relative max-w-[420px]">
             <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
@@ -65,6 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
+        {/* Notifications + User Info */}
         <div className="flex items-center gap-4 justify-end">
           <button
             type="button"
@@ -80,17 +85,18 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-blue-600 ring-2 ring-white" />
           </button>
 
+          {/* User Info */}
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 overflow-hidden rounded-full bg-slate-200 ring-1 ring-slate-200">
               {avatarUrl ? (
                 <img
                   src={avatarUrl}
-                  alt={userName}
+                  alt={displayName}
                   className="h-full w-full object-cover"
                 />
               ) : (
                 <div className="h-full w-full grid place-items-center text-slate-700 font-semibold text-sm">
-                  {userName
+                  {displayName
                     .split(" ")
                     .slice(0, 2)
                     .map((s) => s[0])
@@ -102,9 +108,9 @@ export const Header: React.FC<HeaderProps> = ({
 
             <div className="leading-tight">
               <div className="text-sm font-semibold text-slate-800">
-                {userName}
+                {displayName}
               </div>
-              <div className="text-xs text-slate-500">{userEmail}</div>
+              <div className="text-xs text-slate-500">{displayEmail}</div>
             </div>
           </div>
         </div>
@@ -113,6 +119,7 @@ export const Header: React.FC<HeaderProps> = ({
   );
 };
 
+// Search Icon Component
 function SearchIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -132,6 +139,7 @@ function SearchIcon({ className }: { className?: string }) {
   );
 }
 
+// Bell Icon Component
 function BellIcon({ className }: { className?: string }) {
   return (
     <svg

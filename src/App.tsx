@@ -1,22 +1,11 @@
-import { FC } from "react";
-import "./App.scss";
 import { BrowserRouter } from "react-router-dom";
 import Routes from "./routes";
-import Layout from "./components/layout";
 
-const App: FC = () => {
+const App = () => {
   return (
-    <div className="min-h-screen">
-      <BrowserRouter>
-        <div className="flex">
-          <main className=" flex-1">
-            <Layout>
-              <Routes />
-            </Layout>
-          </main>
-        </div>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <Routes />
+    </BrowserRouter>
   );
 };
 

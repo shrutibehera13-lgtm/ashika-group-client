@@ -1,19 +1,20 @@
 import React from "react";
-import { Sidebar } from "./Sidebar/Sidebar";
-import { Header } from "../shared";
+import { Navigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/store";
 
-const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  return (
-    <div className="min-h-screen w-full flex flex-col">
-      <Header />
-      <div className="flex flex-1 min-h-0 w-full overflow-hidden">
-        <Sidebar />
-        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden bg-secondary rounded-3xl">
-          {children}
-        </div>
-      </div>
-    </div>
-  );
+interface PublicRouteProps {
+  children: JSX.Element;
+}
+
+const PublicRoute: React.FC<PublicRouteProps> = ({ children }) => {
+  const { user, token } = useSelector((state: RootState) => state.auth);
+
+  if (token && user) {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
 };
 
-export default Layout;
+export default PublicRoute;
